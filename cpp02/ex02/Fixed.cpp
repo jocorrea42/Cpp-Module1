@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   Fixed.cpp                                          :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: anyela <anyela@student.42.fr>              +#+  +:+       +#+        */
+/*   By: jocorrea <jocorrea@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2024/01/30 11:56:02 by anyela            #+#    #+#             */
-/*   Updated: 2024/01/30 11:56:18 by anyela           ###   ########.fr       */
+/*   Created: 2024/02/03 13:00:38 by jocorrea          #+#    #+#             */
+/*   Updated: 2024/02/03 15:02:48 by jocorrea         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -29,19 +29,17 @@ static	float ft_pow(float base, int exp)
 	return (result);
 }
 
-const int	Fixed::_frac = 8;
-
 Fixed::Fixed(void): _value(0)
 {
 }
 
 Fixed::Fixed(const int value): _value(value * ft_pow(2, this->_frac))
-{  
-} 
+{
+}
 
-Fixed::Fixed(const float value): _value(value * ft_pow(2, this->_frac))
-{  
-} 
+Fixed::Fixed(const float value): _value( roundf(value * ft_pow(2, this->_frac)))
+{
+}
 
 Fixed::~Fixed(void)
 {

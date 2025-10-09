@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   bsp.cpp                                            :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: anyela <anyela@student.42.fr>              +#+  +:+       +#+        */
+/*   By: jocorrea <jocorrea@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2024/01/30 12:00:30 by anyela            #+#    #+#             */
-/*   Updated: 2024/01/30 12:00:43 by anyela           ###   ########.fr       */
+/*   Created: 2024/02/03 13:09:06 by jocorrea          #+#    #+#             */
+/*   Updated: 2024/02/03 13:09:08 by jocorrea         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -32,3 +32,4 @@ bool bsp( Point const a, Point const b, Point const c, Point const point) {
 
     return  ( abcArea == pabArea + pbcArea + pcaArea );
 }
+

@@ -1,0 +1,41 @@
+# **************************************************************************** #
+#                                                                              #
+#                                                         :::      ::::::::    #
+#    Makefile                                           :+:      :+:    :+:    #
+#                                                     +:+ +:+         +:+      #
+#    By: jocorrea <jocorrea@student.42.fr>          +#+  +:+       +#+         #
+#                                                 +#+#+#+#+#+   +#+            #
+#    Created: 2024/02/04 12:42:00 by jocorrea          #+#    #+#              #
+#    Updated: 2024/02/04 13:46:11 by jocorrea         ###   ########.fr        #
+#                                                                              #
+# **************************************************************************** #
+
+NAME		= Animal
+CC			= c++
+FLAGS		= -Wall -Wextra -Werror -std=c++98
+RM			= rm -rf
+OBJDIR = .objFiles
+FILES		= main Animal Cat Dog WrongAnimal WrongCat
+SRC			= $(FILES:=.cpp)
+OBJ			= $(addprefix $(OBJDIR)/, $(FILES:=.o))
+HEADER		= Animal.hpp Cat.hpp Dog.hpp WrongAnimal.hpp WrongCat.hpp
+
+
+.PHONY: all clean fclean re
+
+all: $(NAME)
+
+$(NAME): $(OBJ) $(HEADER)
+	@$(CC) $(OBJ) $(OPTS) -o $(NAME)
+
+$(OBJDIR)/%.o: %.cpp $(HEADER)
+	@mkdir -p $(dir $@)
+	@$(CC) $(FLAGS) $(OPTS) -c $< -o $@
+
+clean:
+	@$(RM) $(OBJDIR) $(OBJ)
+
+fclean: clean
+	@$(RM) $(NAME)
+
+re: fclean all

@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   Fixed.cpp                                          :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: anyela <anyela@student.42.fr>              +#+  +:+       +#+        */
+/*   By: jocorrea <jocorrea@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2024/01/30 11:17:23 by anyela            #+#    #+#             */
-/*   Updated: 2024/01/30 11:41:54 by anyela           ###   ########.fr       */
+/*   Created: 2024/02/03 12:58:56 by jocorrea          #+#    #+#             */
+/*   Updated: 2024/02/03 12:59:15 by jocorrea         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -29,22 +29,20 @@ static	float ft_pow(float base, int exp)
 	return (result);
 }
 
-const int	Fixed::_frac = 8;
-
 Fixed::Fixed(void): _value(0)
 {
-	std::cout << "Default constructor called" << std::endl; 
+	std::cout << "Default constructor called" << std::endl;
 }
 
 Fixed::Fixed(const int value): _value(value * ft_pow(2, this->_frac))
-{  
-	std::cout << "Int constructor called" << std::endl; 
-} 
+{
+	std::cout << "Int constructor called" << std::endl;
+}
 
 Fixed::Fixed(const float value): _value(value * ft_pow(2, this->_frac))
-{  
-	std::cout << "Float constructor called" << std::endl; 
-} 
+{
+	std::cout << "Float constructor called" << std::endl;
+}
 
 Fixed::~Fixed(void)
 {

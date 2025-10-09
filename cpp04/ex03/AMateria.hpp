@@ -1,0 +1,33 @@
+/* ************************************************************************** */
+/*                                                                            */
+/*                                                        :::      ::::::::   */
+/*   AMateria.hpp                                       :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: jocorrea <jocorrea@student.42.fr>          +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2024/02/04 14:23:22 by jocorrea          #+#    #+#             */
+/*   Updated: 2024/02/04 14:35:39 by jocorrea         ###   ########.fr       */
+/*                                                                            */
+/* ************************************************************************** */
+
+#ifndef AMATERIA_HPP
+#define AMATERIA_HPP
+#include "ICharacter.hpp"
+#include <iostream>
+
+class ICharacter;
+class AMateria
+{
+	protected:
+		std::string _type;
+
+	public:
+		AMateria();
+		AMateria(std::string const &type);
+		AMateria(AMateria const &src);
+		virtual ~AMateria();
+		std::string const &getType() const;
+		virtual AMateria *clone() const = 0;
+		virtual void use(ICharacter &target);
+};
+#endif

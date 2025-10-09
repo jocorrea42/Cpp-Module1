@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   PhoneBook.hpp                                      :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: anyela <anyela@student.42.fr>              +#+  +:+       +#+        */
+/*   By: jocorrea <jocorrea@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/01/13 14:41:20 by jocorrea          #+#    #+#             */
-/*   Updated: 2024/01/16 10:18:11 by anyela           ###   ########.fr       */
+/*   Updated: 2024/01/20 13:40:13 by jocorrea         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -20,6 +20,7 @@ class PhoneBook
 	int	size;
 	int	index;
 	public :
+			PhoneBook(void);
 	int 	get_size(void) const;
 	void	add_contact(std::string data[4]);
 	void	display_contact(int i) const;

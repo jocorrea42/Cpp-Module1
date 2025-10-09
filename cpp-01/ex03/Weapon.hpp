@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   Weapon.hpp                                         :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: anyela <anyela@student.42.fr>              +#+  +:+       +#+        */
+/*   By: jocorrea <jocorrea@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/01/24 10:47:08 by anyela            #+#    #+#             */
-/*   Updated: 2024/01/24 10:50:36 by anyela           ###   ########.fr       */
+/*   Updated: 2024/01/27 14:17:08 by jocorrea         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -22,6 +22,6 @@ class	Weapon
 		~Weapon(void);
 		const std::string&	getType(void);
 		void		setType(std::string type);
-	
+
 };
 #endif

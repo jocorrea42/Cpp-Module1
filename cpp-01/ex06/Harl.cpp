@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   Harl.cpp                                           :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: anyela <anyela@student.42.fr>              +#+  +:+       +#+        */
+/*   By: jocorrea <jocorrea@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/01/24 11:52:27 by anyela            #+#    #+#             */
-/*   Updated: 2024/01/25 11:56:40 by anyela           ###   ########.fr       */
+/*   Updated: 2024/01/27 15:06:58 by jocorrea         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -31,7 +31,7 @@ void	Harl::debug(void)
 
 void	Harl::info(void)
 {
-	std::cout << "[INFO]:	I cannot believe adding extra bacon costs more money." << std::endl; 
+	std::cout << "[INFO]:	I cannot believe adding extra bacon costs more money." << std::endl;
 	std::cout << "	You didn't put enough bacon in my burger! If you did," << std::endl;
 	std::cout << "	I wouldn't be asking for more!" << std::endl;
 }

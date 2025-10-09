@@ -1,19 +1,17 @@
 /* ************************************************************************** */
 /*                                                                            */
 /*                                                        :::      ::::::::   */
-/*   Fixed.cpp                                          :+:      :+:    :+:   */
+/*   Fixed.hpp                                          :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: anyela <anyela@student.42.fr>              +#+  +:+       +#+        */
+/*   By: jocorrea <jocorrea@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2024/01/30 11:17:49 by anyela            #+#    #+#             */
-/*   Updated: 2024/01/30 11:18:46 by anyela           ###   ########.fr       */
+/*   Created: 2024/02/03 12:48:41 by jocorrea          #+#    #+#             */
+/*   Updated: 2024/02/03 12:52:15 by jocorrea         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #ifndef FIXED_HPP
-
 # define FIXED_HPP
-
 # include <iostream>
 # include <cmath>
 
@@ -21,7 +19,7 @@ class	Fixed
 {
 	private:
 		int					_value;
-		static const int	_frac;
+		static const int	_frac = 8;
 	public:
 		Fixed(void);
 		Fixed(const int value);
@@ -34,7 +32,5 @@ class	Fixed
 		float	toFloat(void) const;
 		int		toInt(void) const;
 };
-
 std::ostream	&operator<<(std::ostream &str, Fixed const &fixed_nbr);
-
 #endif

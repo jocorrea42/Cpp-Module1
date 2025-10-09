@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   main.cpp                                           :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: anyela <anyela@student.42.fr>              +#+  +:+       +#+        */
+/*   By: jocorrea <jocorrea@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2024/01/30 11:55:16 by anyela            #+#    #+#             */
-/*   Updated: 2024/01/30 11:55:19 by anyela           ###   ########.fr       */
+/*   Created: 2024/02/03 13:02:54 by jocorrea          #+#    #+#             */
+/*   Updated: 2024/02/03 13:02:56 by jocorrea         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -16,7 +16,7 @@ int	main(void)
 {
 	Fixed		a;
 	Fixed const	b(Fixed(5.05f) * Fixed(2));
-	
+
 	std::cout << a << std::endl;
 	std::cout << ++a << std::endl;
 	std::cout << a << std::endl;

@@ -3,32 +3,39 @@
 #                                                         :::      ::::::::    #
 #    Makefile                                           :+:      :+:    :+:    #
 #                                                     +:+ +:+         +:+      #
-#    By: anyela <anyela@student.42.fr>              +#+  +:+       +#+         #
+#    By: jocorrea <jocorrea@student.42.fr>          +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
-#    Created: 2024/02/01 11:28:33 by anyela            #+#    #+#              #
-#    Updated: 2024/02/01 12:01:09 by anyela           ###   ########.fr        #
+#    Created: 2024/02/04 12:02:00 by jocorrea          #+#    #+#              #
+#    Updated: 2024/02/04 12:03:37 by jocorrea         ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
-SRC = main.cpp ClapTrap.cpp ScavTrap.cpp FragTrap.cpp
-OBJ = $(SRC:.cpp=.o)
-CC = g++
-RM = rm -f
-CPPFLAGS = -Wall -Wextra -Werror -std=c++98 -pedantic
-
-NAME = ScavTrap
+NAME		=	FragTrap
+CC			=	c++
+CFLAGS		=	-Wall -Werror -Wextra -std=c++98
+SRC_DIR		=	src/
+OBJ_DIR		=	obj/
+INC_DIR		=	include/
+SRC_FILES	=	ClapTrap.cpp FragTrap.cpp main.cpp ScavTrap.cpp
+OBJ_FILES	=	$(SRC_FILES:.cpp=.o)
+SRC			=	$(addprefix $(SRC_DIR), $(SRC_FILES))
+OBJ			=	$(addprefix $(OBJ_DIR), $(OBJ_FILES))
 
 all: $(NAME)
 
 $(NAME): $(OBJ)
-	$(CC) $(CPPFLAGS) $(OBJ) -o $(NAME)
+	@$(CC) $(CFLAGS) $(OBJ) -o $(NAME)
+
+$(OBJ_DIR)%.o:$(SRC_DIR)%.cpp
+	@mkdir -p $(OBJ_DIR)
+	@$(CC) $(CFLAGS) -I $(INC_DIR) -o $@ -c $<
 
 clean:
-	$(RM) $(OBJ)
+	@rm -rf $(OBJ_DIR);
 
 fclean: clean
-	$(RM) $(NAME)
+	@rm -f $(NAME); \
 
-re: fclean $(NAME)
+re: fclean all
 
 .PHONY: all clean fclean re

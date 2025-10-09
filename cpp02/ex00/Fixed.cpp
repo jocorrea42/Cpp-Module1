@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   Fixed.cpp                                          :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: anyela <anyela@student.42.fr>              +#+  +:+       +#+        */
+/*   By: jocorrea <jocorrea@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2024/01/29 10:21:15 by anyela            #+#    #+#             */
-/*   Updated: 2024/01/29 10:30:28 by anyela           ###   ########.fr       */
+/*   Created: 2024/02/03 12:39:08 by jocorrea          #+#    #+#             */
+/*   Updated: 2024/02/03 12:39:10 by jocorrea         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -16,23 +16,23 @@ const int	Fixed::_frac = 8;
 
 Fixed::Fixed(void): _value(0)
 {
-	std::cout << "Fixed object created with default constructor" << std::endl; 
-}
-
-Fixed::~Fixed(void)
-{
-	std::cout << "Fixed object destroyed" << std::endl; 
+	std::cout << "Default constructor called" << std::endl;
 }
 
 Fixed::Fixed(Fixed const & copy)
 {
-	std::cout << "Fixed object copied" << std::endl;
+	std::cout << "Copy constructor called" << std::endl;
 	*this = copy;
+}
+
+Fixed::~Fixed(void)
+{
+	std::cout << "Destructor called" << std::endl;
 }
 
 Fixed	&Fixed::operator=(const Fixed &copy)
 {
-	std::cout << "Assignment operator called" << std::endl;
+	std::cout << "Copy assignment operator called" << std::endl;
 	this->_value = copy.getRawBits();
 	return (*this);
 }

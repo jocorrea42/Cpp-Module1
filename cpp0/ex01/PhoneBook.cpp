@@ -3,14 +3,20 @@
 /*                                                        :::      ::::::::   */
 /*   PhoneBook.cpp                                      :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: anyela <anyela@student.42.fr>              +#+  +:+       +#+        */
+/*   By: jocorrea <jocorrea@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/01/13 14:47:21 by jocorrea          #+#    #+#             */
-/*   Updated: 2024/01/16 11:20:46 by anyela           ###   ########.fr       */
+/*   Updated: 2024/01/20 13:41:07 by jocorrea         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "PhoneBook.hpp"
+
+PhoneBook::PhoneBook(void)
+{
+	this->index = 0;
+	this->size = 0;
+}
 
 void	print_name(std::string str)
 {
@@ -41,6 +47,7 @@ void	PhoneBook::add_contact(std::string data[4])
 	this->index = (this->index + 1) % 8;
 	if (this->size < 8)
 		this->size++;
+
 }
 
 void	PhoneBook::display_contact(int i) const

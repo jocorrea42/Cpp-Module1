@@ -3,62 +3,51 @@
 /*                                                        :::      ::::::::   */
 /*   Fixed.hpp                                          :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: anyela <anyela@student.42.fr>              +#+  +:+       +#+        */
+/*   By: jocorrea <jocorrea@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2024/01/30 12:02:16 by anyela            #+#    #+#             */
-/*   Updated: 2024/01/30 12:02:19 by anyela           ###   ########.fr       */
+/*   Created: 2024/02/03 13:11:23 by jocorrea          #+#    #+#             */
+/*   Updated: 2024/02/03 15:02:35 by jocorrea         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #ifndef FIXED_HPP
-#define FIXED_HPP
+# define FIXED_HPP
+# include <iostream>
+# include <cmath>
 
-#include <iostream>
-#include <cmath>
-class Fixed
+class	Fixed
 {
-private:
-    int                 _fixedPointValue;
-    static const int    _fractionalBits = 8;
-
-public:
-    Fixed( void );
-    Fixed( const int n );
-    Fixed( const float n );
-    Fixed( const Fixed &rhs );
-    Fixed& operator=( const Fixed &rhs );
-    ~Fixed();
-
-    int     getRawBits( void ) const;
-    void    setRawBits( int const raw );
-
-    float   toFloat( void ) const;
-    int     toInt( void ) const;
-
-    bool    operator>( const Fixed &rhs ) const ;
-    bool    operator<( const Fixed &rhs ) const ;
-    bool    operator>=( const Fixed &rhs ) const ;
-    bool    operator<=( const Fixed &rhs ) const ;
-    bool    operator==( const Fixed &rhs ) const ;
-    bool    operator!=( const Fixed &rhs ) const ;
-
-    Fixed   operator+( const Fixed &rhs ) const ;
-    Fixed   operator-( const Fixed &rhs ) const ;
-    Fixed   operator*( const Fixed &rhs ) const ;
-    Fixed   operator/( const Fixed &rhs ) const ;
-
-    Fixed&  operator++( void ); // prefix
-    Fixed   operator++( int ); // postfix
-    Fixed&  operator--( void ); // prefix
-    Fixed   operator--( int ); // postfix
-
-    static Fixed& min( Fixed &a, Fixed &b );
-    static const Fixed& min( const Fixed &a, const Fixed &b );
-    static Fixed& max( Fixed &a, Fixed &b );
-    static const Fixed& max( const Fixed &a, const Fixed &b );
-
+	private:
+		int					_value;
+		static const int	_frac = 8;
+	public:
+		Fixed(void);
+		Fixed(const int value);
+		Fixed(const float value);
+		~Fixed(void);
+		Fixed(Fixed const &copy);
+		Fixed	&operator=(Fixed const &copy);
+		Fixed	operator+(Fixed const &copy) const;
+		Fixed	operator-(Fixed const &copy) const;
+		Fixed	operator*(Fixed const &copy) const;
+		Fixed	operator/(Fixed const &copy) const;
+		bool	operator==(Fixed const &copy) const;
+		bool	operator!=(Fixed const &copy) const;
+		bool	operator<=(Fixed const &copy) const;
+		bool	operator>=(Fixed const &copy) const;
+		bool	operator<(Fixed const &copy) const;
+		bool	operator>(Fixed const &copy) const;
+		Fixed	&operator++(void);
+		Fixed	&operator--(void);
+		Fixed	operator++(int value);
+		Fixed	operator--(int value);
+		static const Fixed	&min(Fixed const &copy1, Fixed const &copy2);
+		static const Fixed	&max(Fixed const &copy1, Fixed const &copy2);
+		int		getRawBits(void) const;
+		void	setRawBits(int const raw);
+		float	toFloat(void) const;
+		int		toInt(void) const;
 };
+std::ostream	&operator<<(std::ostream &str, Fixed const &fixed_nbr);
+#endif
 
-std::ostream & operator<<( std::ostream & o, Fixed const & i );
-
-#endif  // FIXED_HPP
