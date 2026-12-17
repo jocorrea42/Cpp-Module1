@@ -30,7 +30,7 @@ const std::string& Contact::get_number() const
 }
 const std::string& Contact::get_darkestSecret() const
 {
-	return (this->number);
+	return (this->darkestSecret);
 }
 //set
 void	Contact::set_firstname(std::string firstname)

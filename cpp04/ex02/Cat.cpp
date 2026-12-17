@@ -12,7 +12,7 @@
 
 #include "Cat.hpp"
 
-Cat::Cat(void) : AAnimal("Cat")
+Cat::Cat(void) : AAnimal("Cat"), _brain(NULL)
 {
 	std::cout << this->_type << " constructor called" << std::endl;
 	try
@@ -36,7 +36,7 @@ void Cat::makeSound(void) const
 	std::cout << "Meow!" << std::endl;
 }
 
-Cat::Cat(const Cat &src)
+Cat::Cat(const Cat &src) : AAnimal(src), _brain(NULL)
 {
 	*this = src;
 }
@@ -47,7 +47,8 @@ Cat &Cat::operator=(const Cat &src)
 	if (this != &src)
 	{
 		this->_type = src._type;
-		this->_brain = new Brain(*src._brain);
+		delete this->_brain;
+		this->_brain = src._brain ? new Brain(*src._brain) : NULL;
 	}
 	return *this;
 }

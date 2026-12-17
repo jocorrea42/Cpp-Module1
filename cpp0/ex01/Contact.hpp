@@ -10,6 +10,9 @@
 /*                                                                            */
 /* ************************************************************************** */
 
+#ifndef CONTACT_HPP
+# define CONTACT_HPP
+
 #include <string>
 
 class Contact
@@ -33,3 +36,5 @@ class Contact
 	void	set_number(std::string number);
 	void	set_darkestSecret(std::string darkestSecret);
 };
+
+#endif

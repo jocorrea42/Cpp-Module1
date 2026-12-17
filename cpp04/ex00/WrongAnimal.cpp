@@ -12,7 +12,7 @@
 
 #include "WrongAnimal.hpp"
 
-WrongAnimal::WrongAnimal(void) : _type("WrongAnimel")
+WrongAnimal::WrongAnimal(void) : _type("WrongAnimal")
 {
 	std::cout << this->_type << " constructor called" << std::endl;
 }

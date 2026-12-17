@@ -29,6 +29,17 @@ static	float ft_pow(float base, int exp)
 	return (result);
 }
 
+static	int ft_clamp_raw(float scaled)
+{
+	if (scaled != scaled)
+		return (0);
+	if (scaled >= 2147483647.0f)
+		return (2147483647);
+	if (scaled <= -2147483648.0f)
+		return (-2147483647 - 1);
+	return ((int)roundf(scaled));
+}
+
 Fixed::Fixed(void): _value(0)
 {
 }
@@ -37,7 +48,7 @@ Fixed::Fixed(const int value): _value(value * ft_pow(2, this->_frac))
 {
 }
 
-Fixed::Fixed(const float value): _value( roundf(value * ft_pow(2, this->_frac)))
+Fixed::Fixed(const float value): _value(ft_clamp_raw(value * ft_pow(2, this->_frac)))
 {
 }
 
@@ -154,6 +165,20 @@ Fixed	Fixed::operator--(int value)
 		value = 1;
 	this->setRawBits(this->getRawBits() - value);
 	return (aux);
+}
+
+Fixed	&Fixed::min(Fixed &copy1, Fixed &copy2)
+{
+	if (copy1 < copy2)
+		return (copy1);
+	return (copy2);
+}
+
+Fixed	&Fixed::max(Fixed &copy1, Fixed &copy2)
+{
+	if (copy1 > copy2)
+		return (copy1);
+	return (copy2);
 }
 
 const Fixed	&Fixed::min(Fixed const &copy1, Fixed const &copy2)

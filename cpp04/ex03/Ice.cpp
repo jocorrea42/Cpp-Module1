@@ -25,7 +25,7 @@ Ice &Ice::operator=(const Ice &rhs)
 {
 	if (this != &rhs)
 	{
-		this->_type = rhs._type;
+		(void)rhs; /* el tipo no se copia (subject) */
 	}
 	return *this;
 }

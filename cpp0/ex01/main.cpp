@@ -32,36 +32,36 @@ int main()
 	PhoneBook	phonebook;
 	std::string	data[5];
 	std::string	input;
-	int 		index;
+	int 		index = -1;
 
 	while (1 && !std::cin.eof())
 	{
 		std::cout << "\001\033[1;34m\002PhoneBook> \001\033[0;0m\002";
-		if (std::getline(std::cin, input) && std::cin.eof())
+		if (!std::getline(std::cin, input))
 				break;
 		if (input == "ADD")
 		{
 			std::cout << "\001\033[1;34m\002\nEnter Contact Information\001\033[0;0m\002" << std::endl;
 			std::cout << "First Name: ";
-			if (std::getline(std::cin, data[0]) && std::cin.eof())
+			if (!std::getline(std::cin, data[0]))
 				break;
 			std::cout << "Last Name: ";
-			if (std::getline(std::cin, data[1]) && std::cin.eof())
+			if (!std::getline(std::cin, data[1]))
 				break;
 			std::cout << "NickName: ";
-			if (std::getline(std::cin, data[2]) && std::cin.eof())
+			if (!std::getline(std::cin, data[2]))
 				break;
 			do
 			{
 				std::cout << "Phone Number: ";
-				if (std::getline(std::cin, data[3]) && std::cin.eof())
+				if (!std::getline(std::cin, data[3]))
 				break;
 				if (is_valid_number(data[3]))
 					break;
 				std::cout << "Please input a valid number" << std::endl;
 			} while (!is_valid_number(data[3]));
 			std::cout << "Darkest Secret: ";
-			if (std::getline(std::cin, data[4]) && std::cin.eof())
+			if (!std::getline(std::cin, data[4]))
 				break;
 			if (data[0] != "" && data[1] != "" && data[2] != "" && data[3] != "" && data[4] != "")
 			{

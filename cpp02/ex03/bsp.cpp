@@ -30,6 +30,8 @@ bool bsp( Point const a, Point const b, Point const c, Point const point) {
     Fixed   pbcArea = abs(area( point, b, c ));
     Fixed   pcaArea = abs(area( point, c, a ));
 
+    if (abcArea == 0 || pabArea == 0 || pbcArea == 0 || pcaArea == 0)
+        return (false);
     return  ( abcArea == pabArea + pbcArea + pcaArea );
 }
 

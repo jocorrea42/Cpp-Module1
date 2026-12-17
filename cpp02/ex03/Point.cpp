@@ -34,11 +34,9 @@ Point::~Point()
 
 Point&	Point::operator=( const Point &rhs )
 {
-	if ( this != &rhs )
-	{
-		( Fixed ) this->_x = rhs.getX();
-		( Fixed ) this->_y = rhs.getY();
-	}
+	/* _x and _y are const (subject): assignment cannot change them.
+	   Copy construction is the way to duplicate a Point. */
+	(void)rhs;
 	return *this;
 }
 

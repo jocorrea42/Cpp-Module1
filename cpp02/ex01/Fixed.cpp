@@ -29,6 +29,17 @@ static	float ft_pow(float base, int exp)
 	return (result);
 }
 
+static	int ft_clamp_raw(float scaled)
+{
+	if (scaled != scaled)
+		return (0);
+	if (scaled >= 2147483647.0f)
+		return (2147483647);
+	if (scaled <= -2147483648.0f)
+		return (-2147483647 - 1);
+	return ((int)roundf(scaled));
+}
+
 Fixed::Fixed(void): _value(0)
 {
 	std::cout << "Default constructor called" << std::endl;
@@ -39,7 +50,7 @@ Fixed::Fixed(const int value): _value(value * ft_pow(2, this->_frac))
 	std::cout << "Int constructor called" << std::endl;
 }
 
-Fixed::Fixed(const float value): _value(value * ft_pow(2, this->_frac))
+Fixed::Fixed(const float value): _value(ft_clamp_raw(value * ft_pow(2, this->_frac)))
 {
 	std::cout << "Float constructor called" << std::endl;
 }

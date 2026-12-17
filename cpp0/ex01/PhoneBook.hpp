@@ -10,6 +10,9 @@
 /*                                                                            */
 /* ************************************************************************** */
 
+#ifndef PHONEBOOK_HPP
+# define PHONEBOOK_HPP
+
 #include "Contact.hpp"
 #include <iostream>
 
@@ -22,8 +25,10 @@ class PhoneBook
 	public :
 			PhoneBook(void);
 	int 	get_size(void) const;
-	void	add_contact(std::string data[4]);
+	void	add_contact(std::string data[5]);
 	void	display_contact(int i) const;
 	void	display_phonebook(void) const;
 
 };
+
+#endif

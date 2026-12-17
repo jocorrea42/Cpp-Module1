@@ -12,7 +12,7 @@
 
 #include "Dog.hpp"
 
-Dog::Dog(void) : AAnimal("Dog")
+Dog::Dog(void) : AAnimal("Dog"), _brain(NULL)
 {
 	std::cout << this->_type << " constructor called" << std::endl;
 	try
@@ -36,7 +36,7 @@ void Dog::makeSound(void) const
 	std::cout << "Woof!" << std::endl;
 }
 
-Dog::Dog(const Dog &src)
+Dog::Dog(const Dog &src) : AAnimal(src), _brain(NULL)
 {
 	*this = src;
 }
@@ -47,7 +47,8 @@ Dog &Dog::operator=(const Dog &src)
 	if (this != &src)
 	{
 		this->_type = src._type;
-		this->_brain = new Brain(*src._brain);
+		delete this->_brain;
+		this->_brain = src._brain ? new Brain(*src._brain) : NULL;
 	}
 	return *this;
 }

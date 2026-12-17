@@ -48,6 +48,7 @@ ScavTrap &ScavTrap::operator=(const ScavTrap &src)
 	this->_hit_pts = src._hit_pts;
 	this->_energy_pts = src._energy_pts;
 	this->_attack_dmg = src._attack_dmg;
+	this->_guarding_gate = src._guarding_gate;
 	return *this;
 }
 

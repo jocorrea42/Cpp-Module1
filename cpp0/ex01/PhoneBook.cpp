@@ -37,7 +37,7 @@ int 	PhoneBook::get_size() const
 	return (this->size);
 }
 
-void	PhoneBook::add_contact(std::string data[4])
+void	PhoneBook::add_contact(std::string data[5])
 {
 	this->contacts[this->index].set_firstname(data[0]);
 	this->contacts[this->index].set_lastname(data[1]);

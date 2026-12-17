@@ -23,6 +23,8 @@ Character::Character(std::string const &name) : _name(name)
 
 Character::Character(Character const &src) : _name(src._name)
 {
+	for (int i = 0; i < 4; i++)
+		this->_inventory[i] = NULL;
 	*this = src;
 	std::cout << "Character " << this->_name << " created" << std::endl;
 }
@@ -33,7 +35,11 @@ Character &Character::operator=(Character const &rhs)
 	{
 		this->_name = rhs._name;
 		for (int i = 0; i < 4; i++)
-			this->_inventory[i] = rhs._inventory[i];
+		{
+			delete this->_inventory[i];
+			this->_inventory[i] = rhs._inventory[i]
+				? rhs._inventory[i]->clone() : NULL;
+		}
 	}
 	return *this;
 }
@@ -48,6 +54,8 @@ Character::~Character()
 
 void Character::equip(AMateria *m)
 {
+	if (!m)
+		return;
 	for (int i = 0; i < 4; i++)
 		if (this->_inventory[i] == NULL)
 		{
@@ -60,9 +68,9 @@ void Character::equip(AMateria *m)
 
 void Character::unequip(int idx)
 {
-	if (this->_inventory[idx])
+	/* Subject: unequip no borra la materia; queda a cargo del llamador. */
+	if (idx >= 0 && idx < 4 && this->_inventory[idx])
 	{
-		delete this->_inventory[idx];
 		this->_inventory[idx] = NULL;
 		std::cout << "Character " << this->_name << " unequipped" << std::endl;
 	}
@@ -72,7 +80,7 @@ void Character::unequip(int idx)
 
 void Character::use(int idx, ICharacter &target)
 {
-	if (this->_inventory[idx])
+	if (idx >= 0 && idx < 4 && this->_inventory[idx])
 	{
 		this->_inventory[idx]->use(target);
 		std::cout << "Character " << this->_name << " uses " << this->_inventory[idx]->getType() << std::endl;

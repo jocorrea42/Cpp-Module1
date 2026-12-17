@@ -46,6 +46,8 @@ void	Account::_displayTimestamp(void)
 
 	time(&curr_time);
 	tm_local = localtime(&curr_time);
+	if (!tm_local)
+		return;
 	std::cout << "[" << (tm_local->tm_year + 1900);
 	if (tm_local->tm_mon + 1 < 10)
 		std::cout << "0";
@@ -99,6 +101,9 @@ void	Account::makeDeposit(int deposit)
 {
 	int	p_amount;
 
+	if (deposit < 0)
+		return;
+
 	p_amount = this->_amount;
 	this->_amount += deposit;
 	this->_nbDeposits++;
@@ -117,7 +122,7 @@ bool	Account::makeWithdrawal(int withdrawal)
 	_displayTimestamp();
 	std::cout << "index:" << this->_accountIndex << ";";
 	std::cout << "p_amount:" << this->_amount << ";";
-	if (this->_amount - withdrawal < 0)
+	if (withdrawal < 0 || this->_amount - withdrawal < 0)
 	{
 		std::cout << "withdrawal:" << "refused" << std::endl;
 		return (false);

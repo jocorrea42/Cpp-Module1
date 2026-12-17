@@ -12,13 +12,14 @@
 
 #include <iostream>
 #include <string>
+#include <cctype>
 
 
 void	to_up(char *argv[])
 {
 	for (int i = 1; argv[i]; i++)
         for (int j = 0; argv[i][j]; j++)
-            std::cout << (char)toupper(argv[i][j]);
+            std::cout << (char)std::toupper((unsigned char)argv[i][j]);
     std::cout << std::endl;
 }
 

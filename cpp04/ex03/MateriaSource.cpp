@@ -27,6 +27,8 @@ MateriaSource::~MateriaSource()
 
 MateriaSource::MateriaSource(MateriaSource const &src)
 {
+	for (int i = 0; i < 4; i++)
+		materias[i] = NULL;
 	*this = src;
 }
 
@@ -35,7 +37,10 @@ MateriaSource &MateriaSource::operator=(MateriaSource const &rhs)
 	if (this != &rhs)
 	{
 		for (int i = 0; i < 4; i++)
-			materias[i] = rhs.materias[i];
+		{
+			delete materias[i];
+			materias[i] = rhs.materias[i] ? rhs.materias[i]->clone() : NULL;
+		}
 	}
 	return *this;
 }
@@ -50,6 +55,8 @@ AMateria *MateriaSource::getMateria(std::string const &type)
 
 void MateriaSource::learnMateria(AMateria *m)
 {
+	if (!m)
+		return;
 	for (int i = 0; i < 4; i++)
 		if (materias[i] == NULL)
 		{

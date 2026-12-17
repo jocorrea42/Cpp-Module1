@@ -41,6 +41,8 @@ class	Fixed
 		Fixed	&operator--(void);
 		Fixed	operator++(int value);
 		Fixed	operator--(int value);
+		static Fixed		&min(Fixed &copy1, Fixed &copy2);
+		static Fixed		&max(Fixed &copy1, Fixed &copy2);
 		static const Fixed	&min(Fixed const &copy1, Fixed const &copy2);
 		static const Fixed	&max(Fixed const &copy1, Fixed const &copy2);
 		int		getRawBits(void) const;
